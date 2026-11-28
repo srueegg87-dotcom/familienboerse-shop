@@ -20,8 +20,8 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const { order, items } = req.body || {}
-  if (!order) return res.status(400).json({ error: 'order fehlt' })
+  const { order, items, reservation, item } = req.body || {}
+  if (!order && !reservation) return res.status(400).json({ error: 'order fehlt' })
 
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
@@ -31,6 +31,8 @@ export default async function handler(req, res) {
 
   const FROM = process.env.RESEND_FROM || 'Rüegg\'s Familienbörse <onboarding@resend.dev>'
   const TO = process.env.SHOP_NOTIFY_TO || 'info@familienboerse.ch'
+
+  if (reservation) return sendReservation({ res, apiKey, FROM, TO, reservation, item: item || {} })
 
   const deliveryLabel = order.delivery_type === 'shipping' ? 'Versand' : 'Abholung'
   const paymentLabel = {
@@ -125,4 +127,39 @@ export default async function handler(req, res) {
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))
+}
+
+// „Nur reservieren" im Shop: kurze Mail an den Laden.
+async function sendReservation({ res, apiKey, FROM, TO, reservation: r, item }) {
+  const bis = r.ablaufdatum ? new Date(r.ablaufdatum + 'T00:00:00').toLocaleDateString('de-CH') : ''
+  const subject = `Reservation im Shop · ${item.name || 'Artikel'} · ${r.kunde_name}`
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"></head>
+<body style="font-family:Helvetica,Arial,sans-serif;color:#1A1714;line-height:1.5;max-width:640px;margin:0 auto;padding:24px;background:#faf6ee">
+  <div style="background:#fff;border-radius:12px;padding:28px">
+    <h1 style="font-family:Georgia,serif;font-weight:500;margin:0 0 12px;color:#c4936a">Neue Reservation</h1>
+    <p style="margin:4px 0"><strong>${escapeHtml(item.name)}</strong></p>
+    <p style="margin:4px 0;color:#777">Art.-Nr. ${escapeHtml(item.sku || '—')} · CHF ${Number(item.price || 0).toFixed(2)}</p>
+    <p style="margin:4px 0">Zurücklegen bis <strong>${escapeHtml(bis)}</strong></p>
+    <h2 style="font-family:Georgia,serif;font-weight:500;font-size:18px;margin:18px 0 6px">Kunde</h2>
+    <p style="margin:4px 0"><strong>${escapeHtml(r.kunde_name)}</strong></p>
+    <p style="margin:4px 0"><a href="mailto:${escapeHtml(r.kunde_email)}" style="color:#c4936a">${escapeHtml(r.kunde_email)}</a></p>
+    ${r.kunde_telefon ? `<p style="margin:4px 0"><a href="tel:${escapeHtml(r.kunde_telefon)}" style="color:#c4936a">${escapeHtml(r.kunde_telefon)}</a></p>` : ''}
+    ${r.kunde_nachricht ? `<p style="background:#FFF3CD;padding:10px 14px;border-radius:8px">${escapeHtml(r.kunde_nachricht)}</p>` : ''}
+    <p style="margin:24px 0 0;padding-top:14px;border-top:1px solid #eee;font-size:12px;color:#999">
+      Im Admin unter „Online“ → Reservationen kannst du sie als abgeholt oder storniert markieren.
+    </p>
+  </div>
+</body></html>`
+  try {
+    const rr = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: FROM, to: [TO], reply_to: r.kunde_email, subject, html })
+    })
+    const data = await rr.json()
+    if (!rr.ok) return res.status(502).json({ error: data?.message || `Resend HTTP ${rr.status}` })
+    return res.status(200).json({ ok: true, id: data.id })
+  } catch (err) {
+    return res.status(502).json({ error: err.message })
+  }
 }

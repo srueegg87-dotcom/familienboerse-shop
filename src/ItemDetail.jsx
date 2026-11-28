@@ -191,7 +191,7 @@ function ReserveModal({ item, onClose }) {
     ablauf.setDate(ablauf.getDate() + 2)
     const ablaufdatum = ablauf.toISOString().split('T')[0]
 
-    const { error } = await supabase.from('reservations').insert({
+    const reservation = {
       item_id: item.id,
       kunde_name: form.name.trim(),
       kunde_email: form.email.trim(),
@@ -199,13 +199,29 @@ function ReserveModal({ item, onClose }) {
       kunde_nachricht: form.nachricht.trim() || null,
       status: 'offen',
       ablaufdatum,
-    })
+    }
+    const { error } = await supabase.from('reservations').insert(reservation)
 
-    setSaving(false)
     if (error) {
+      setSaving(false)
       setErr('Fehler: ' + error.message)
       return
     }
+
+    // Artikel zurücklegen, damit ihn niemand online kauft. Wird im Admin unter
+    // „Online → Reservationen" beim Abholen/Stornieren wieder freigegeben.
+    await supabase.from('items').update({ status: 'reserviert' })
+      .eq('id', item.id).eq('status', 'verfügbar')
+
+    // Mail an den Laden; ein Fehlschlag ändert nichts an der Reservation.
+    try {
+      await fetch('/api/notify-order', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reservation, item: { name: item.name, sku: item.sku, price: item.price } })
+      })
+    } catch (e) { console.error('Reservations-Mail fehlgeschlagen:', e) }
+
+    setSaving(false)
     setSuccess(true)
   }
 
