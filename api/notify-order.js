@@ -32,7 +32,11 @@ export default async function handler(req, res) {
   const FROM = process.env.RESEND_FROM || 'Rüegg\'s Familienbörse <onboarding@resend.dev>'
   const TO = process.env.SHOP_NOTIFY_TO || 'info@familienboerse.ch'
 
-  if (reservation) return sendReservation({ res, apiKey, FROM, TO, reservation, item: item || {} })
+  // Reservationen immer (auch) an info@familienboerse.ch.
+  if (reservation) {
+    const to = [...new Set(['info@familienboerse.ch', TO])]
+    return sendReservation({ res, apiKey, FROM, TO: to, reservation, item: item || {} })
+  }
 
   const deliveryLabel = order.delivery_type === 'shipping' ? 'Versand' : 'Abholung'
   const paymentLabel = {
@@ -154,7 +158,7 @@ async function sendReservation({ res, apiKey, FROM, TO, reservation: r, item }) 
     const rr = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: r.kunde_email, subject, html })
+      body: JSON.stringify({ from: FROM, to: TO, reply_to: r.kunde_email, subject, html })
     })
     const data = await rr.json()
     if (!rr.ok) return res.status(502).json({ error: data?.message || `Resend HTTP ${rr.status}` })
