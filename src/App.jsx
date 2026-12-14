@@ -553,6 +553,12 @@ function OpeningNotice() {
 // im selben Banner. Zum Abschalten die Liste leeren.
 const CLOSURES = [
   {
+    from: '2026-12-14',
+    until: '2026-12-15',
+    title: 'Dienstag, 15. Dezember: ganztags geschlossen',
+    text: 'An diesem Dienstag bleibt der Laden in Gommiswald den ganzen Tag zu.',
+  },
+  {
     from: '2026-09-25',
     until: '2026-09-30',
     title: 'Mittwoch, 30. September: ab 17 Uhr geschlossen',
