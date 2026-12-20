@@ -553,6 +553,20 @@ function OpeningNotice() {
 // im selben Banner. Zum Abschalten die Liste leeren.
 const CLOSURES = [
   {
+    from: '2026-12-20',
+    until: '2026-12-24',
+    icon: '🎄',
+    title: 'Festtage: 24. und 31. Dezember bis 11.30 Uhr geöffnet',
+    text: 'An Heiligabend und Silvester ist der Laden in Gommiswald bis 11.30 Uhr offen. Sonst haben wir wie gewohnt geöffnet.',
+  },
+  {
+    from: '2026-12-25',
+    until: '2026-12-31',
+    icon: '🎄',
+    title: 'Silvester, 31. Dezember: bis 11.30 Uhr geöffnet',
+    text: 'An Silvester ist der Laden in Gommiswald bis 11.30 Uhr offen. Sonst haben wir wie gewohnt geöffnet.',
+  },
+  {
     from: '2026-12-14',
     until: '2026-12-15',
     title: 'Dienstag, 15. Dezember: ganztags geschlossen',
@@ -579,7 +593,7 @@ function ClosureBanner() {
   return (
     <div className="closure-banner" role="alert">
       <div className="container closure-banner-inner">
-        <span className="closure-banner-icon" aria-hidden="true">🔒</span>
+        <span className="closure-banner-icon" aria-hidden="true">{aktuell[0].icon || '🔒'}</span>
         <div className="closure-banner-list">
           {aktuell.map(c => (
             <span className="closure-banner-copy" key={c.title}>
