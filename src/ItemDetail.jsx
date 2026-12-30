@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase, SUPABASE_BASE_URL } from './supabaseClient'
 import { Topbar, Footer } from './App'
+import { useTitle } from './useTitle.js'
 import { useCart } from './CartContext'
 
 export default function ItemDetail() {
@@ -9,6 +10,7 @@ export default function ItemDetail() {
   const navigate = useNavigate()
   const cart = useCart()
   const [item, setItem] = useState(null)
+  useTitle(item?.name || 'Artikel')
   const [photos, setPhotos] = useState([])
   const [activePhoto, setActivePhoto] = useState(0)
   const [loading, setLoading] = useState(true)

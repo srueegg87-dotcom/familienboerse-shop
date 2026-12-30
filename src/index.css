@@ -2431,3 +2431,23 @@ img {
   .work { width: calc((100% - 12px) / 2); }
   .work figcaption { font-size: 14px; padding-top: 6px; }
 }
+
+/* ─── Partyartikel und Preise ─── */
+.party-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.party-icon { font-size: 40px; line-height: 1; margin-bottom: 14px; }
+.party-title { margin-bottom: 8px; }
+.party-grid .visit-intro { margin: 0; }
+.price-card { max-width: 820px; margin: 0 auto 48px; }
+.price-table th { text-align: left; padding: 12px 0; font-weight: 600; border-bottom: 1px dashed var(--border); }
+.price-table thead th { font-size: 13px; color: var(--text-soft); }
+.price-table thead th + th, .price-table td { text-align: right; padding-left: 12px; }
+.price-table td:first-child { font-weight: 500; }
+.price-table tr:last-child th { border-bottom: none; }
+.price-table td:nth-child(2) { font-weight: 700; }
+.price-extras { margin: 6px 0 0; padding: 16px 18px; background: var(--pastel-mint-soft); border-radius: var(--radius-lg); font-size: 14.5px; }
+.price-extras > div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.price-extras dd { margin: 0; font-weight: 600; text-align: right; }
+.price-note { font-size: 14px; color: var(--text-soft); margin: 16px 0 0; line-height: 1.55; }
+.area-body > .price-note { text-align: center; }
+@media (max-width: 880px) { .party-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (max-width: 480px) { .party-grid .visit-card { padding: 18px 16px; } .party-title { font-size: 20px; } }

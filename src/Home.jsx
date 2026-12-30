@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Topbar, Footer, VisitUs } from './App.jsx'
+import { useTitle } from './useTitle.js'
 
 // Einstieg: zuerst wählen, was man möchte.
 export default function Home() {
+  useTitle('')
   return (
     <>
       <Topbar home />
@@ -37,9 +39,9 @@ export default function Home() {
             <span className="start-icon" aria-hidden="true">👕</span>
             <span className="start-copy">
               <span className="start-name">Textildruck</span>
-              <span className="start-text ui">Textilien und Tassen nach deinem Wunsch bedruckt</span>
+              <span className="start-text ui">Shirts, Pullover und Bodys mit deinem Motiv</span>
             </span>
-            <span className="start-go ui">Anfragen →</span>
+            <span className="start-go ui">Preise ansehen →</span>
           </Link>
         </div>
         <p className="start-sell ui">

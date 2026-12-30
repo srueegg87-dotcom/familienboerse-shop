@@ -4,6 +4,7 @@ import { supabase, SUPABASE_BASE_URL } from './supabaseClient'
 import NewsletterModal from './NewsletterModal'
 import NewsletterPopup from './NewsletterPopup'
 import { useCart } from './CartContext'
+import { useTitle } from './useTitle.js'
 
 // Saubere Hauptkategorien für den Filter. Die einzelnen Artikel haben sehr
 // granulare Roh-Kategorien (T-Shirt, Sommer-Hose, Sneaker …) – mainCategory()
@@ -80,6 +81,7 @@ const PRICE_RANGES = [
 ]
 
 export default function App() {
+  useTitle('Secondhand-Shop')
   const navigate = useNavigate()
   const cart = useCart()
   const [items, setItems] = useState([])
