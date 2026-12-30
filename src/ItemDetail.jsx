@@ -67,7 +67,7 @@ export default function ItemDetail() {
         <Topbar />
         <main className="container">
           <div className="empty">
-            <p style={{ fontSize: 18, fontFamily: 'Cormorant Garamond, serif' }}>
+            <p style={{ fontSize: 18 }}>
               Dieser Artikel ist nicht mehr verfügbar.
             </p>
             <button className="btn btn-primary" onClick={() => navigate('/secondhand')} style={{ marginTop: 16 }}>
@@ -211,7 +211,7 @@ function ReserveModal({ item, onClose }) {
     }
 
     // Artikel zurücklegen, damit ihn niemand online kauft. Wird im Admin unter
-    // „Online → Reservationen" beim Abholen/Stornieren wieder freigegeben.
+    // „Online Reservationen" beim Abholen/Stornieren wieder freigegeben.
     await supabase.from('items').update({ status: 'reserviert' })
       .eq('id', item.id).eq('status', 'verfügbar')
 
@@ -233,7 +233,7 @@ function ReserveModal({ item, onClose }) {
         <div className="modal" onClick={e => e.stopPropagation()}>
           <div className="modal-success ui">
             <div className="modal-success-icon">✓</div>
-            <h2 style={{ fontFamily: 'Cormorant Garamond, serif' }}>Reservierung erhalten!</h2>
+            <h2>Reservierung erhalten!</h2>
             <p style={{ color: 'var(--text-soft)' }}>
               Wir halten <strong>{item.name}</strong> für Sie bis zu 48 Stunden zurück.<br />
               Sie können den Artikel im Laden abholen + bezahlen.

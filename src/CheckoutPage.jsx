@@ -33,7 +33,7 @@ export default function CheckoutPage() {
   const [payErr, setPayErr] = useState('')
   const [payProcessing, setPayProcessing] = useState(false)
 
-  // Wenn Warenkorb leer → zurück zur Startseite (außer während laufender Online-Zahlung)
+  // Wenn Warenkorb leer zurück zur Startseite (außer während laufender Online-Zahlung)
   useEffect(() => { if (items.length === 0 && !sumupCheckoutId) navigate('/secondhand') }, [items.length, navigate, sumupCheckoutId])
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))

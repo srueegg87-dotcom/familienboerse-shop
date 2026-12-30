@@ -60,7 +60,7 @@ export default function NewsletterPopup() {
             <div className="teaser-sub">Newsletter abonnieren + Gutschein sichern.</div>
           </div>
           <button className="teaser-cta" onClick={openModal}>
-            Jetzt sichern →
+            Jetzt sichern
           </button>
         </div>
       )}

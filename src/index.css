@@ -39,7 +39,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-family: var(--font);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -47,7 +47,7 @@ html, body {
 
 /* Sans-serif für UI-Elemente */
 button, input, select, textarea, .ui {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-family: var(--font);
 }
 
 a {
@@ -211,7 +211,7 @@ img {
   content: '✦';
   position: absolute;
   color: rgba(12, 23, 18, 0.25);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 20px;
   top: 50%;
   transform: translateY(-50%);
@@ -247,7 +247,7 @@ img {
 }
 
 .partyladen-lead {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 19px;
   font-weight: 600;
   color: #0c1712;
@@ -255,7 +255,7 @@ img {
 }
 
 .partyladen-sub {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 12.5px;
   font-weight: 500;
   color: #2f3a33;
@@ -318,7 +318,7 @@ img {
 }
 
 .btn-topbar {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -385,7 +385,7 @@ img {
 }
 
 .gutschein-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
@@ -407,7 +407,7 @@ img {
 }
 
 .kat-pill {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -457,7 +457,7 @@ img {
 
 .hero-decoration {
   position: absolute;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   color: var(--accent-soft);
   font-size: 32px;
   user-select: none;
@@ -483,7 +483,7 @@ img {
 }
 
 .hero h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: clamp(36px, 6vw, 64px);
   font-weight: 500;
   margin: 0 0 16px;
@@ -512,7 +512,7 @@ img {
 }
 
 .hero .sub {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 17px;
   font-weight: 500;
   color: var(--text);
@@ -533,7 +533,7 @@ img {
 }
 
 .hero .stat {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 13px;
   color: var(--text-soft);
 }
@@ -544,7 +544,7 @@ img {
   color: var(--accent);
   font-weight: 600;
   margin-bottom: 2px;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
 }
 
 @media (max-width: 640px) {
@@ -600,7 +600,7 @@ img {
   color: var(--text-soft);
   cursor: pointer;
   transition: all .15s;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 
 .filter-pill.active {
@@ -680,7 +680,7 @@ img {
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   box-shadow: var(--shadow-sm);
 }
 
@@ -698,13 +698,13 @@ img {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 500;
   margin-bottom: 6px;
 }
 
 .card-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 17px;
   font-weight: 500;
   color: var(--text);
@@ -718,7 +718,7 @@ img {
 }
 
 .card-price {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 20px;
   font-weight: 600;
   color: var(--accent);
@@ -813,7 +813,7 @@ img {
 }
 
 .detail-cat {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -823,7 +823,7 @@ img {
 }
 
 .detail h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 500;
   line-height: 1.15;
@@ -832,7 +832,7 @@ img {
 }
 
 .detail-price {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 36px;
   font-weight: 600;
   color: var(--accent);
@@ -867,7 +867,7 @@ img {
 }
 
 .btn {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   padding: 14px 28px;
   border: none;
   border-radius: 999px;
@@ -908,7 +908,7 @@ img {
 .btn-back {
   background: none;
   border: none;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   color: var(--text-soft);
   cursor: pointer;
@@ -943,7 +943,7 @@ img {
 }
 
 .modal h2 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 28px;
   font-weight: 500;
   margin: 0 0 8px;
@@ -961,7 +961,7 @@ img {
 
 .field label {
   display: block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -980,7 +980,7 @@ img {
   background: var(--bg-soft);
   outline: none;
   transition: border-color .15s;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 
 .field input:focus,
@@ -1017,7 +1017,7 @@ img {
   border-top: 1px solid var(--border);
   padding: 48px 0 32px;
   margin-top: 64px;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
   color: var(--text);
@@ -1025,7 +1025,7 @@ img {
 }
 
 .footer h4 {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -1063,7 +1063,7 @@ img {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   max-width: 380px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   /* Sanfter Slide-In von unten */
   transform: translateY(0);
   opacity: 1;
@@ -1141,7 +1141,7 @@ img {
 }
 
 .teaser-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 19px;
   font-weight: 600;
   color: var(--text);
@@ -1156,7 +1156,7 @@ img {
 }
 
 .teaser-cta {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   background: var(--accent);
   color: white;
   border: none;
@@ -1260,7 +1260,7 @@ img {
 
 .section-eyebrow {
   display: inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1274,7 +1274,7 @@ img {
 }
 
 .section-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: clamp(28px, 4.5vw, 42px);
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -1284,7 +1284,7 @@ img {
 }
 
 .section-sub {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
   font-weight: 500;
   color: var(--text);
@@ -1340,7 +1340,7 @@ img {
 }
 
 .how-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 24px;
   font-weight: 600;
   color: var(--text);
@@ -1348,7 +1348,7 @@ img {
 }
 
 .how-card p {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   font-weight: 500;
   color: var(--text);
@@ -1376,7 +1376,7 @@ img {
 }
 
 .wanted-stars {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 22px;
   color: var(--accent);
   letter-spacing: 0.6em;
@@ -1410,7 +1410,7 @@ img {
 }
 
 .wanted-foot {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   font-weight: 500;
   color: var(--text);
@@ -1452,7 +1452,7 @@ img {
 }
 
 .visit-card-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 24px;
   font-weight: 600;
   color: var(--text);
@@ -1462,7 +1462,7 @@ img {
 .hours-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   margin-bottom: 18px;
 }
@@ -1510,7 +1510,7 @@ img {
   background: var(--pastel-yellow);
   border-radius: var(--radius-lg);
   padding: 14px 18px;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
   color: var(--accent-dark);
@@ -1519,7 +1519,7 @@ img {
 }
 
 .visit-intro {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   font-weight: 500;
   color: var(--text);
@@ -1536,7 +1536,7 @@ img {
 .rules-list li {
   position: relative;
   padding: 10px 0 10px 26px;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 14.5px;
   font-weight: 500;
   color: var(--text);
@@ -1561,7 +1561,7 @@ img {
   background: var(--pastel-pink-soft);
   border-radius: var(--radius-lg);
   padding: 14px 18px;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
   color: var(--text);
@@ -1608,7 +1608,7 @@ img {
 }
 
 .terms-eyebrow {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1618,7 +1618,7 @@ img {
 }
 
 .terms-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 26px;
   font-weight: 600;
   color: var(--text);
@@ -1627,14 +1627,14 @@ img {
 }
 
 .terms-hint {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-soft);
 }
 
 .terms-chevron {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font);
   font-size: 36px;
   color: var(--accent);
   line-height: 1;
@@ -1653,11 +1653,11 @@ img {
   gap: 20px 28px;
   border-top: 1px dashed var(--border);
   padding-top: 24px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 
 .terms-block h4 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 19px;
   font-weight: 600;
   color: var(--text);
@@ -1802,7 +1802,7 @@ img {
   border-bottom: 1px solid var(--border);
 }
 .cart-head h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 24px;
   font-weight: 600;
   margin: 0;
@@ -1822,7 +1822,7 @@ img {
   justify-content: center;
   padding: 40px 24px;
   text-align: center;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   color: var(--text-soft);
 }
 .cart-empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 0.5; }
@@ -1849,7 +1849,7 @@ img {
   display: flex; align-items: center; justify-content: center;
   color: var(--muted);
 }
-.cart-item-info { flex: 1; min-width: 0; font-family: 'Inter', sans-serif; }
+.cart-item-info { flex: 1; min-width: 0; font-family: var(--font); }
 .cart-item-name {
   font-size: 14px; font-weight: 600;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1870,13 +1870,13 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 4px;
 }
 .cart-subtotal strong { font-size: 20px; color: var(--accent); }
-.cart-hint { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-soft); margin: 0 0 14px; }
+.cart-hint { font-family: var(--font); font-size: 12px; color: var(--text-soft); margin: 0 0 14px; }
 .btn-checkout {
   width: 100%;
   background: var(--accent);
@@ -1887,7 +1887,7 @@ img {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   transition: background 0.2s, transform 0.15s;
 }
 .btn-checkout:hover { background: var(--accent-dark); transform: translateY(-1px); }
@@ -1896,7 +1896,7 @@ img {
   background: none;
   border: none;
   color: var(--text-soft);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 13px;
   padding: 12px;
   cursor: pointer;
@@ -1907,13 +1907,13 @@ img {
 .checkout-page { padding: 32px 24px 80px; max-width: 1100px; }
 .checkout-head { margin-bottom: 28px; }
 .checkout-head h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: clamp(28px, 5vw, 40px);
   font-weight: 500;
   margin: 8px 0 0;
 }
 .link-back {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 500;
   color: var(--accent);
@@ -1927,7 +1927,7 @@ img {
 }
 @media (max-width: 880px) { .checkout-grid { grid-template-columns: 1fr; } }
 
-.checkout-form { font-family: 'Inter', sans-serif; }
+.checkout-form { font-family: var(--font); }
 .checkout-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1936,7 +1936,7 @@ img {
   margin-bottom: 16px;
 }
 .checkout-section h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 22px;
   font-weight: 600;
   margin: 0 0 16px;
@@ -1957,7 +1957,7 @@ img {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   font-size: 15px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 500;
   color: var(--text);
   background: var(--bg-soft);
@@ -2039,7 +2039,7 @@ img {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 .btn-secondary:hover { background: var(--accent-soft); }
 .voucher-applied {
@@ -2065,7 +2065,7 @@ img {
   background: none; border: none;
   color: var(--muted); font-size: 13px;
   cursor: pointer; text-decoration: underline;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 .form-err { color: var(--error); font-size: 13px; margin: 6px 0 0; }
 .form-err-big {
@@ -2086,7 +2086,7 @@ img {
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   transition: background 0.2s, transform 0.15s;
   margin-top: 8px;
 }
@@ -2103,10 +2103,10 @@ img {
   height: fit-content;
   position: sticky;
   top: 100px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 .checkout-summary h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 22px;
   font-weight: 600;
   margin: 0 0 16px;
@@ -2160,7 +2160,7 @@ img {
   border-radius: var(--radius-xl);
   padding: 40px 36px;
   text-align: center;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 .confirm-icon {
   width: 72px; height: 72px;
@@ -2175,7 +2175,7 @@ img {
   font-weight: 700;
 }
 .confirm-card h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 32px;
   font-weight: 500;
   margin: 0 0 8px;
@@ -2200,7 +2200,7 @@ img {
 .confirm-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .confirm-val { font-size: 14px; font-weight: 600; color: var(--text); margin-top: 2px; }
 .confirm-items h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 17px;
   font-weight: 600;
   margin: 0 0 10px;
@@ -2239,7 +2239,7 @@ img {
   margin-bottom: 22px;
 }
 .confirm-next h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 17px;
   font-weight: 600;
   margin: 0 0 10px;
@@ -2260,7 +2260,7 @@ img {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
 }
 .btn-primary:hover { background: var(--accent-dark); }
 
@@ -2285,8 +2285,8 @@ img {
 .lyn-inner { display: flex; align-items: center; gap: 28px; padding: 28px 24px; }
 .lyn-logo { height: 64px; width: auto; flex-shrink: 0; }
 .lyn-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; }
-.lyn-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.15; }
-.lyn-sub { font-family: 'Inter', sans-serif; font-size: 14px; color: #BFB8AA; }
+.lyn-lead { font-family: var(--font); font-size: 26px; font-weight: 700; line-height: 1.15; }
+.lyn-sub { font-family: var(--font); font-size: 14px; color: #BFB8AA; }
 .lyn-cta { flex-shrink: 0; border: 1px solid #F7F5F0; color: #F7F5F0; padding: 10px 18px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .lyn-band:hover .lyn-cta { background: #F7F5F0; color: #14120F; }
 @media (max-width: 720px) {
@@ -2328,7 +2328,7 @@ img {
 .cat-group-mint { background: var(--pastel-mint-soft); }
 .cat-group-yellow { background: #fcf3dc; }
 .cat-group-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font);
   font-size: 24px; font-weight: 600; line-height: 1.2; margin: 0 0 14px;
 }
 .cat-group-list { display: flex; flex-wrap: wrap; gap: 8px; }

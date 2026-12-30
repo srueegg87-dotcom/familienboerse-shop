@@ -43,7 +43,7 @@ export default function CartDrawer() {
               </div>
               <p className="cart-hint">Versandkosten und ggf. Rabatte im nächsten Schritt.</p>
               <button className="btn-checkout" onClick={goCheckout}>
-                Zur Kasse →
+                Zur Kasse
               </button>
               <button className="btn-link" onClick={() => setOpen(false)}>
                 Weiter stöbern

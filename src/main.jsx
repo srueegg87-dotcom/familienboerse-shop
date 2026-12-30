@@ -10,7 +10,9 @@ import CheckoutPage from './CheckoutPage.jsx'
 import OrderConfirmPage from './OrderConfirmPage.jsx'
 import { CartProvider } from './CartContext.jsx'
 import CartDrawer from './CartDrawer.jsx'
+import '@fontsource-variable/familjen-grotesk'
 import './index.css'
+import './modern.css'
 
 // Neue Seite beginnt oben, oder beim Abschnitt aus dem Link (#verkaufen).
 function ScrollToStart() {

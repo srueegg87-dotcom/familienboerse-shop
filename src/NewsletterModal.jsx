@@ -98,7 +98,7 @@ export default function NewsletterModal({ onClose, quelle = 'topbar', showGutsch
         <div className="modal" onClick={e => e.stopPropagation()}>
           <div className="modal-success ui">
             <div className="modal-success-icon">✓</div>
-            <h2 style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h2>
               {showGutschein ? 'Gutschein-Code unterwegs!' : 'Anmeldung erhalten!'}
             </h2>
             <p style={{ color: 'var(--text-soft)' }}>

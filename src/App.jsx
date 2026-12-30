@@ -197,7 +197,7 @@ export default function App() {
     <>
       <Topbar />
 
-      <section className="page-head">
+      <section className="page-head shop-head">
         <div className="container">
           <h1>Secondhand-Shop</h1>
           <p className="sub ui">
@@ -245,7 +245,7 @@ export default function App() {
           if (showFull && filtered.length === 0) {
             return (
               <div className="empty">
-                <p style={{ fontSize: 18, fontFamily: 'Cormorant Garamond, serif' }}>
+                <p style={{ fontSize: 18 }}>
                   Keine Artikel mit diesen Filtern gefunden.
                 </p>
                 <button className="btn btn-secondary" onClick={resetFilters} style={{ marginTop: 12 }}>
@@ -331,7 +331,7 @@ export default function App() {
               {!showFull && items.length > PREVIEW_COUNT && (
                 <div className="preview-cta">
                   <button className="btn-show-all ui" onClick={() => { setExpanded(true); scrollToShop() }}>
-                    Alle {items.length} Artikel anzeigen →
+                    Alle {items.length} Artikel anzeigen
                   </button>
                 </div>
               )}
@@ -354,23 +354,19 @@ function HowItWorks() {
     <section className="info-section info-section-soft">
       <div className="container">
         <div className="section-head">
-          <span className="section-eyebrow">♡ Familienbörse</span>
           <h2 className="section-title">Wie das bei uns funktioniert</h2>
           <p className="section-sub">Ganz unkompliziert, mit viel Liebe und einem grünen Daumen für die Umwelt.</p>
         </div>
         <div className="how-grid">
           <div className="how-card how-card-pink">
-            <div className="how-emoji" aria-hidden="true">🧸</div>
             <h3 className="how-title">Du findest Schätze</h3>
             <p>Im Laden in Gommiswald und hier online warten sorgfältig ausgewählte Kindersachen auf ein neues Zuhause — secondhand mit Herz, ergänzt durch kuratierte Neuware.</p>
           </div>
           <div className="how-card how-card-mint">
-            <div className="how-emoji" aria-hidden="true">👶</div>
             <h3 className="how-title">Du bringst, was zu klein wurde</h3>
             <p>Deine Kinder wachsen schneller als ihre Hosen? Bring uns, was noch in guter Form ist — wir verkaufen es für dich und du bekommst deinen Anteil ausbezahlt.</p>
           </div>
           <div className="how-card how-card-yellow">
-            <div className="how-emoji" aria-hidden="true">💚</div>
             <h3 className="how-title">Familien helfen Familien</h3>
             <p>Lieblingsstücke bekommen ein zweites Zuhause, dein Budget freut sich, und gemeinsam tun wir der Umwelt etwas Gutes — Win-Win-Win für die ganze Familie.</p>
           </div>
@@ -412,7 +408,7 @@ function SellSection() {
               </p>
             )}
             <a href="https://vendor-portal-2.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-topbar sell-portal ui">
-              Zum Lieferanten-Portal →
+              Zum Lieferanten-Portal
             </a>
           </div>
         </div>
@@ -428,7 +424,6 @@ function Terms() {
         <div className="terms-card terms-card-inline">
           <button className="terms-toggle ui" onClick={() => setOpen(o => !o)} aria-expanded={open}>
             <div>
-              <div className="terms-eyebrow">✦ Für Lieferanten</div>
               <div className="terms-title">Unsere Geschäftsbedingungen</div>
               <div className="terms-hint">Das Wichtigste in Kürze — was bei uns gilt, wenn du Sachen abgibst.</div>
             </div>
@@ -437,7 +432,7 @@ function Terms() {
           {open && (
             <div className="terms-body">
               <div className="terms-block">
-                <h4>🌿 Was wir annehmen</h4>
+                <h4>Was wir annehmen</h4>
                 <ul>
                   <li>Nur aktuelle, saisonale und saubere Kleidung, Schuhe und Spielzeug, ohne Flecken oder Löcher.</li>
                   <li><b>Maximal 50 Stück</b> pro Anlieferung. Kein Krimskrams und keine grossen Mengen.</li>
@@ -448,7 +443,7 @@ function Terms() {
               </div>
 
               <div className="terms-block">
-                <h4>📋 Verkauf &amp; Preise</h4>
+                <h4>Verkauf &amp; Preise</h4>
                 <ul>
                   <li>Der Verkaufspreis wird von Rüegg's Familienbörse festgelegt.</li>
                   <li>Verkauf gegen Barzahlung, TWINT oder Kreditkarte.</li>
@@ -456,7 +451,7 @@ function Terms() {
               </div>
 
               <div className="terms-block">
-                <h4>💰 Provision &amp; Auszahlung</h4>
+                <h4>Provision &amp; Auszahlung</h4>
                 <ul>
                   <li>Wir verkaufen auf Kommission — du erhältst deinen vereinbarten Anteil pro verkauftem Artikel.</li>
                   <li>Verrechnung nach <b>1 Monat</b>.</li>
@@ -465,7 +460,7 @@ function Terms() {
               </div>
 
               <div className="terms-block">
-                <h4>⏳ Verkaufsfristen</h4>
+                <h4>Verkaufsfristen</h4>
                 <ul>
                   <li>Artikel bleiben <b>3 Monate ab Lieferdatum</b> in Kommission.</li>
                   <li>Für die Abrechnung bitte mindestens <b>5 Tage vor Erscheinen melden</b>.</li>
@@ -474,7 +469,7 @@ function Terms() {
               </div>
 
               <div className="terms-block">
-                <h4>↩️ Nicht verkaufte Artikel</h4>
+                <h4>Nicht verkaufte Artikel</h4>
                 <ul>
                   <li>Nicht verkaufte Artikel gehen <b>6 Monate nach Lieferdatum</b> entschädigungslos in das Eigentum von Rüegg's Familienbörse über.</li>
                   <li>Wir dürfen sie danach frei verkaufen, spenden oder entsorgen. Ansprüche auf Herausgabe, Auszahlung oder Schadenersatz sind ab dann ausgeschlossen.</li>
@@ -483,7 +478,7 @@ function Terms() {
               </div>
 
               <div className="terms-block">
-                <h4>📦 Sperrige Artikel</h4>
+                <h4>Sperrige Artikel</h4>
                 <ul>
                   <li>Für grosse oder sperrige Artikel verlangen wir ein Depot von <b>CHF 20.–</b>.</li>
                   <li>Bei Nichtabholung wird das Depot zur Entsorgung verwendet; sonst beim Auszahlen verrechnet.</li>
@@ -491,7 +486,7 @@ function Terms() {
               </div>
 
               <div className="terms-block terms-block-wide">
-                <h4>🛡️ Haftung</h4>
+                <h4>Haftung</h4>
                 <ul>
                   <li>Für alle in den Verkauf gegebenen Artikel lehnen wir jegliche Haftung ab — auch bei Brand, Hochwasser, Diebstahl oder Einbruchdiebstahl.</li>
                   <li>Der Artikelbesitzer haftet selber für die gebrachten Artikel; für versteckte Mängel übernehmen wir keine Haftung.</li>
@@ -523,7 +518,7 @@ export function VisitUs() {
         </div>
         <div className="visit-grid">
           <div className="visit-card">
-            <h3 className="visit-card-title">📅 Öffnungszeiten</h3>
+            <h3 className="visit-card-title">Öffnungszeiten</h3>
             <table className="hours-table ui">
               <tbody>
                 {hours.map(h => (
@@ -538,12 +533,12 @@ export function VisitUs() {
               <p className="hours-notice ui" key={c.title}>{c.title}</p>
             ))}
             {noticeActive() && NOTICE.datum && (
-              <p className="hours-notice ui">⏰ {NOTICE.datum}: nur {NOTICE.zeit} geöffnet.</p>
+              <p className="hours-notice ui">{NOTICE.datum}: nur {NOTICE.zeit} geöffnet.</p>
             )}
-            <p className="visit-tip ui">💡 Tipp: Für eine entspannte Stöberzeit kommt am besten unter der Woche vorbei.</p>
+            <p className="visit-tip ui">Tipp: Für eine entspannte Stöberzeit kommt am besten unter der Woche vorbei.</p>
           </div>
           <div className="visit-card">
-            <h3 className="visit-card-title">📍 Adresse &amp; Kontakt</h3>
+            <h3 className="visit-card-title">Adresse &amp; Kontakt</h3>
             <p className="visit-intro">
               Rüegg's Familienbörse<br />
               Ernetschwilerstrasse 21<br />
@@ -559,7 +554,7 @@ export function VisitUs() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Route anzeigen →
+              Route anzeigen
             </a>
           </div>
         </div>
@@ -669,7 +664,6 @@ function ClosureBanner() {
   return (
     <div className="closure-banner" role="alert">
       <div className="container closure-banner-inner">
-        <span className="closure-banner-icon" aria-hidden="true">{aktuell[0].icon || '🔒'}</span>
         <div className="closure-banner-list">
           {aktuell.map(c => (
             <span className="closure-banner-copy" key={c.title}>
@@ -691,45 +685,41 @@ export function Topbar({ home = false }) {
     <>
       <ClosureBanner />
       <OpeningNotice />
-      {!home && (
-        <nav className="area-nav ui" aria-label="Unsere Angebote">
-          <NavLink to="/secondhand">Secondhand</NavLink>
-          <NavLink to="/partyartikel">Partyartikel</NavLink>
-          <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer">Trikko</a>
-          <NavLink to="/textildruck">Textildruck</NavLink>
-        </nav>
-      )}
       <div className="topbar">
         <div className="container topbar-inner">
           <a href="/" className="topbar-logo">
             <img src="/logo.png" alt="Rüegg's Familienbörse" className="topbar-logo-img" />
           </a>
-          <div className="topbar-actions ui">
-            <div className="topbar-info">
-              <span>📍 Gommiswald</span>
-              <span>📞 076 200 90 04</span>
-            </div>
+          <nav className={`main-nav${home ? ' main-nav-home' : ''}`} aria-label="Unsere Angebote">
+            <NavLink to="/secondhand">Secondhand</NavLink>
+            <NavLink to="/partyartikel">Party</NavLink>
+            <NavLink to="/textildruck">Textildruck</NavLink>
+            <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer">Trikko</a>
+          </nav>
+          <div className="topbar-actions">
             <button
               onClick={() => setShowNewsletter(true)}
-              className="btn-topbar btn-topbar-secondary"
+              className="icon-btn"
+              aria-label="Benachrichtigen, wenn etwas Passendes kommt"
+              title="Benachrichtigen"
             >
-              🔔 Benachrichtigen
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0" /></svg>
             </button>
             <button
               onClick={() => setOpen(true)}
-              className="btn-topbar btn-topbar-cart"
+              className="icon-btn"
               aria-label={`Warenkorb (${count})`}
             >
-              🛍️
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8zM9 8V6a3 3 0 0 1 6 0v2" /></svg>
               {count > 0 && <span className="cart-badge">{count}</span>}
             </button>
             <a
               href="https://vendor-portal-2.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-topbar btn-topbar-vendor"
+              className="vendor-link"
             >
-              Lieferanten →
+              Lieferanten
             </a>
           </div>
         </div>
@@ -782,7 +772,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 style={{ color: 'var(--accent)', textDecoration: 'underline' }}
               >
-                Lieferanten-Portal →
+                Lieferanten-Portal
               </a><br />
               Artikel einliefern + Auszahlungen einsehen.
             </p>
@@ -796,7 +786,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 style={{ color: 'var(--accent)', textDecoration: 'underline' }}
               >
-                loveyourneighbour.ch →
+                loveyourneighbour.ch
               </a><br />
               Wir produzieren für das soziale Modelabel.
             </p>
