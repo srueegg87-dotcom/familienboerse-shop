@@ -12,6 +12,7 @@ function Contact({ betreff }) {
 }
 
 const ARBEITEN = [
+  { bild: 'kindershirt-bagger', titel: 'Kindershirts mit Namen', alt: 'Schwarzes Kindershirt mit gelbem Bagger, Vorname und Schriftzug Bagger-Chef' },
   { bild: 'babybody-panda', titel: 'Babybodys', alt: 'Schwarzer Babybody mit farbigem Panda, der eine Hantel stemmt' },
 ]
 
