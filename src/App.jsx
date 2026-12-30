@@ -386,7 +386,8 @@ function Terms() {
               <div className="terms-block">
                 <h4>🌿 Was wir annehmen</h4>
                 <ul>
-                  <li>Saisonale, saubere Kleidung, Schuhe und Spielzeug — ohne Flecken oder Löcher.</li>
+                  <li>Nur aktuelle, saisonale und saubere Kleidung, Schuhe und Spielzeug, ohne Flecken oder Löcher.</li>
+                  <li><b>Maximal 50 Stück</b> pro Anlieferung. Kein Krimskrams und keine grossen Mengen.</li>
                   <li>Spiele und Puzzles bitte nur vollständig und in unbeschädigtem Zustand.</li>
                   <li>Voranmeldung ab 5 Artikeln. Keine Annahme an Samstagen und in den Schulferien.</li>
                   <li>Nach kurzer Kontrolle werden die Artikel in der Börse ausgestellt.</li>
@@ -398,7 +399,6 @@ function Terms() {
                 <ul>
                   <li>Der Verkaufspreis wird von Rüegg's Familienbörse festgelegt.</li>
                   <li>Verkauf gegen Barzahlung, TWINT oder Kreditkarte.</li>
-                  <li>Nachträgliche Preisänderungen: <b>CHF 1.–</b> pro Artikel bis CHF 49.–, ab CHF 50.– sind es <b>CHF 5.–</b> pro Stück.</li>
                 </ul>
               </div>
 
@@ -406,7 +406,7 @@ function Terms() {
                 <h4>💰 Provision &amp; Auszahlung</h4>
                 <ul>
                   <li>Wir verkaufen auf Kommission — du erhältst deinen vereinbarten Anteil pro verkauftem Artikel.</li>
-                  <li>Auszahlung ist erst <b>einen Monat nach Verkauf</b> und nur gegen Original-Lieferbeleg möglich.</li>
+                  <li>Verrechnung nach <b>1 Monat</b>.</li>
                   <li>Auszahlung wahlweise per TWINT, Bar oder Banküberweisung.</li>
                 </ul>
               </div>
@@ -414,17 +414,17 @@ function Terms() {
               <div className="terms-block">
                 <h4>⏳ Verkaufsfristen</h4>
                 <ul>
-                  <li>Artikel bleiben gemäss Lieferbeleg <b>in der Regel 3 Monate</b> in Kommission.</li>
-                  <li>Bitte mindestens <b>5 Tage vor Abrechnung melden</b>, damit allfällige Retouren bereitgestellt werden können.</li>
+                  <li>Artikel bleiben <b>3 Monate ab Lieferdatum</b> in Kommission.</li>
+                  <li>Für die Abrechnung bitte mindestens <b>5 Tage vor Erscheinen melden</b>.</li>
                   <li>Sämtliche Ansprüche auf Guthaben erlöschen <b>12 Monate</b> nach Lieferdatum.</li>
                 </ul>
               </div>
 
               <div className="terms-block">
-                <h4>↩️ Rückgabe oder Spende</h4>
+                <h4>↩️ Nicht verkaufte Artikel</h4>
                 <ul>
-                  <li><b>Rückgabe:</b> Abholung nach Fristablauf — CHF 1.– pro Artikel als Rückgabegebühr für Aufwand &amp; Bereitstellung.</li>
-                  <li><b>Spende:</b> Nicht abgeholte Artikel werden an eine wohltätige Organisation (z.&nbsp;B. Endlesslife) gespendet.</li>
+                  <li>Nicht verkaufte Artikel gehen <b>6 Monate nach Lieferdatum</b> entschädigungslos in das Eigentum von Rüegg's Familienbörse über.</li>
+                  <li>Wir dürfen sie danach frei verkaufen, spenden oder entsorgen. Ansprüche auf Herausgabe, Auszahlung oder Schadenersatz sind ab dann ausgeschlossen.</li>
                   <li>Defekte Sachen dürfen gegen einen Unkostenbeitrag entsorgt werden, wenn du das wünschst.</li>
                 </ul>
               </div>
@@ -447,7 +447,7 @@ function Terms() {
 
               <div className="terms-foot">
                 Mit der Übergabe der Verkaufsartikel anerkennst du diese Bedingungen. Beim ersten Einliefern bekommst du sie als Einverständniserklärung zum Unterschreiben — auf Papier im Laden oder direkt digital im <a href="https://vendor-portal-ie8v.vercel.app" target="_blank" rel="noopener noreferrer" className="terms-link">Lieferantenportal</a>.<br />
-                <span className="terms-foot-sub">Stand: 01.01.2026 · Rüegg's Familienbörse, Gommiswald</span>
+                <span className="terms-foot-sub">Stand: 01.01.2027 · Gültig für Anlieferungen ab 1. Januar 2027, für frühere gelten die bisherigen Bedingungen · Rüegg's Familienbörse, Gommiswald</span>
               </div>
             </div>
           )}
