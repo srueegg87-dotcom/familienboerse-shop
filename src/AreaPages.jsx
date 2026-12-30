@@ -11,6 +11,10 @@ function Contact({ betreff }) {
   )
 }
 
+const ARBEITEN = [
+  { bild: 'babybody-panda', titel: 'Babybodys', alt: 'Schwarzer Babybody mit farbigem Panda, der eine Hantel stemmt' },
+]
+
 export function PartyPage() {
   return (
     <>
@@ -36,10 +40,20 @@ export function PrintPage() {
       <section className="page-head page-head-druck">
         <div className="container">
           <h1>Textildruck</h1>
-          <p className="sub ui">Wir bedrucken Textilien und Tassen in Gommiswald.</p>
+          <p className="sub ui">Wir bedrucken T-Shirts, Pullover, Jacken, Mützen und Babybodys in Gommiswald. Tassen auf Anfrage.</p>
+          <Contact betreff="Anfrage Textildruck" />
         </div>
       </section>
       <main className="container area-body">
+        <h2 className="section-title work-title">Aus unserer Werkstatt</h2>
+        <div className="work-grid">
+          {ARBEITEN.map(a => (
+            <figure key={a.bild} className="work">
+              <img src={`/druck/${a.bild}.jpg`} alt={a.alt} width="900" height="900" loading="lazy" />
+              <figcaption className="ui">{a.titel}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="visit-grid">
           <div className="visit-card">
             <h2 className="visit-card-title">Das brauchen wir von dir</h2>
