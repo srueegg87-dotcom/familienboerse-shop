@@ -29,9 +29,20 @@ const FILTER_CATS = [
 ]
 
 // Ordnet eine granulare Roh-Kategorie einer Hauptkategorie zu (Reihenfolge zählt).
-export function mainCategory(raw) {
+// Sammelbegriffe wie «Kleidung Kind (5-12 J)» oder «Accessoires» sagen nicht,
+// was der Artikel ist — dort entscheidet der Artikelname.
+export function mainCategory(raw, name = '') {
   const c = (raw || '').toLowerCase().trim()
-  if (!c) return 'Sonstiges'
+  const sammelbegriff = !c || c.includes('kleidung') || c === 'accessoires'
+  if (sammelbegriff) {
+    const ausName = name ? classify(name.toLowerCase()) : 'Sonstiges'
+    if (ausName !== 'Sonstiges') return ausName
+    return c === 'accessoires' ? 'Mützen & Accessoires' : 'Sonstiges'
+  }
+  return classify(c)
+}
+
+function classify(c) {
   const has = (...ws) => ws.some(w => c.includes(w))
   if (has('sneaker', 'sandal', 'stiefel', 'hausschuh', 'babyschuh', 'turntäppeli', 'turnschuh', 'finken', 'ballerina', 'schuh', 'boots', 'gummistiefel', 'pantoffel', 'halbschuh', 'lauflern', 'flip', 'espadrille', 'slipper', 'crocs')) return 'Schuhe'
   if (has('jacke', 'mantel', 'weste', 'anorak', 'parka', 'fleece', 'blazer', 'daunen', 'windjacke', 'softshell', 'gilet', 'bolero', 'poncho', 'cape')) return 'Jacken & Mäntel'
@@ -41,15 +52,24 @@ export function mainCategory(raw) {
   if (has('body', 'strampler', 'spielanzug', 'wickelbody', 'overall')) return 'Baby-Body & Strampler'
   if (has('hose', 'jeans', 'short', 'leggin', 'jegging', 'jogg', 'cargo', 'latzhose', 'trainerhose', 'pumphose', 'caprihose', 'treggings', 'bermuda')) return 'Hosen'
   if (has('shirt', 'bluse', 'hemd', 'polo', 'tanktop', 'tunika', 'longsleeve', 'langarm', 'top')) return 'Oberteile'
-  if (has('mütze', 'kappe', 'schal', 'handschuh', 'stirnband', 'gürtel', 'cap', 'krawatte', 'sonnenbrille', 'haarband', 'fäustlinge', 'beanie', 'hut', 'halstuch', 'schirmmütze', 'stulpen', 'socken', 'strumpf')) return 'Mützen & Accessoires'
+  if (has('mütze', 'kappe', 'schal', 'handschuh', 'stirnband', 'gürtel', 'cap', 'krawatte', 'sonnenbrille', 'haarband', 'fäustlinge', 'beanie', 'hut', 'halstuch', 'schirmmütze', 'stulpen', 'socken', 'strumpf', 'schmuck', 'halskette')) return 'Mützen & Accessoires'
   if (has('tasche', 'rucksack', 'beutel', 'etui', 'mäppli', 'täschli', 'sack')) return 'Taschen & Rucksäcke'
-  if (has('puzzle', 'lego', 'playmobil', 'brettspiel', 'spielzeug', 'puppe', 'figur', 'bauklotz', 'kuscheltier', 'plüsch', 'holzspielzeug', 'steckspiel', 'malset', 'bastel', 'knet', 'spiel', 'ball', 'rassel', 'greifling')) return 'Spielzeug & Spiele'
+  if (has('puzzle', 'lego', 'duplo', 'playmobil', 'brettspiel', 'spielzeug', 'puppe', 'figur', 'bauklotz', 'kuscheltier', 'plüsch', 'holzspielzeug', 'steckspiel', 'malset', 'bastel', 'knet', 'spiel', 'ball', 'rassel', 'greifling')) return 'Spielzeug & Spiele'
   if (has('buch', 'bücher', 'comic', 'heft', 'bilderbuch')) return 'Bücher'
-  if (has('kinderwagen', 'buggy', 'hochstuhl', 'wickel', 'laufgitter', 'babytrage', 'trage', 'babyphone', 'flasche', 'lätzchen', 'schoppen', 'nuggi', 'beistellbett', 'reisebett', 'wippe', 'türhopser', 'badewanne', 'töpfchen', 'lauflernhilfe', 'gehfrei', 'mobile', 'stillkissen', 'bettwäsche', 'fixleintuch', 'leintuch', 'molton', 'babydecke', 'nuscheli', 'windel')) return 'Babyausstattung'
+  if (has('kinderwagen', 'buggy', 'hochstuhl', 'wickel', 'laufgitter', 'babytrage', 'trage', 'babyphone', 'flasche', 'lätzchen', 'schoppen', 'nuggi', 'beistellbett', 'reisebett', 'wippe', 'türhopser', 'badewanne', 'töpfchen', 'lauflernhilfe', 'gehfrei', 'mobile', 'stillkissen', 'bettwäsche', 'fixleintuch', 'leintuch', 'molton', 'babydecke', 'nuscheli', 'windel', 'babyausstattung', 'bettwaren')) return 'Babyausstattung'
   if (has('autositz', 'kindersitz', 'helm', 'sicherheit')) return 'Autositze & Sicherheit'
-  if (has('ski', 'schwimm', 'bade', 'bikini', 'velo', 'trottinett', 'scooter', 'schlittschuh', 'sport', 'wander', 'schlitten', 'snowboard')) return 'Sport & Freizeit'
+  if (c === 'bob' || has('fahrr', 'ski', 'schwimm', 'bade', 'bikini', 'velo', 'trottinett', 'scooter', 'schlittschuh', 'sport', 'wander', 'schlitten', 'snowboard')) return 'Sport & Freizeit'
   return 'Sonstiges'
 }
+
+// Gruppen für die Kategorien-Übersicht auf der Startseite.
+const CAT_GROUPS = [
+  { title: 'Kleidung', tone: 'pink', cats: ['Oberteile', 'Pullover & Hoodies', 'Hosen', 'Kleider & Röcke', 'Jacken & Mäntel', 'Schlafen', 'Baby-Body & Strampler'] },
+  { title: 'Schuhe & Accessoires', tone: 'mint', cats: ['Schuhe', 'Mützen & Accessoires', 'Taschen & Rucksäcke'] },
+  { title: 'Spielen, Baby & Freizeit', tone: 'yellow', cats: ['Spielzeug & Spiele', 'Bücher', 'Babyausstattung', 'Autositze & Sicherheit', 'Sport & Freizeit', 'Sonstiges'] },
+]
+
+const PREVIEW_COUNT = 8
 
 const PRICE_RANGES = [
   { label: 'Alle Preise', min: 0, max: Infinity },
@@ -65,6 +85,7 @@ export default function App() {
   const [items, setItems] = useState([])
   const [photos, setPhotos] = useState({}) // item_id -> first photo url
   const [loading, setLoading] = useState(true)
+  const [photosReady, setPhotosReady] = useState(false)
   const [search, setSearch] = useState('')
   const [cat, setCat] = useState('Alle')
   const [priceIdx, setPriceIdx] = useState(0)
@@ -113,14 +134,14 @@ export default function App() {
         setPhotos(photoMap)
       }
     }
-    load()
+    load().finally(() => { setLoading(false); setPhotosReady(true) })
   }, [])
 
   // Filter + Sort
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
     let r = items.filter(i => {
-      if (cat !== 'Alle' && mainCategory(i.category) !== cat) return false
+      if (cat !== 'Alle' && mainCategory(i.category, i.name) !== cat) return false
       const p = Number(i.price || 0)
       const range = PRICE_RANGES[priceIdx]
       if (p < range.min || p > range.max) return false
@@ -138,14 +159,41 @@ export default function App() {
     return r
   }, [items, search, cat, priceIdx, sort])
 
-  // Wie viele Items haben Fotos?
-  const itemsWithPhotos = useMemo(() => {
-    return items.filter(i => photos[i.id]).length
+  const catCounts = useMemo(() => {
+    const n = {}
+    for (const i of items) {
+      const c = mainCategory(i.category, i.name)
+      n[c] = (n[c] || 0) + 1
+    }
+    return n
+  }, [items])
+
+  // Vorschau: die neusten Artikel mit Foto, höchstens zwei pro Kategorie,
+  // damit nicht eine einzelne Anlieferung die ganze Startseite füllt.
+  const preview = useMemo(() => {
+    const proKat = {}
+    const mitFoto = items.filter(i => photos[i.id])
+    const bunt = mitFoto.filter(i => {
+      const c = mainCategory(i.category, i.name)
+      proKat[c] = (proKat[c] || 0) + 1
+      return proKat[c] <= 2
+    }).slice(0, PREVIEW_COUNT)
+    return bunt.length === PREVIEW_COUNT ? bunt : (mitFoto.length ? mitFoto : items).slice(0, PREVIEW_COUNT)
   }, [items, photos])
+
+  const filtersActive = search.trim() !== '' || cat !== 'Alle' || priceIdx !== 0 || sort !== 'neueste'
+  const showFull = expanded || filtersActive
+
+  const scrollToShop = () => document.getElementById('stoebern')?.scrollIntoView({ block: 'start' })
+  const openCat = (c) => { setCat(c); scrollToShop() }
+  const resetFilters = () => {
+    setSearch(''); setCat('Alle'); setPriceIdx(0); setSort('neueste'); setExpanded(false)
+    scrollToShop()
+  }
 
   return (
     <>
-      <Topbar />
+      <Topbar home />
 
       <section className="hero">
         <div className="hero-decoration hero-decoration-left" aria-hidden="true">✦</div>
@@ -156,38 +204,22 @@ export default function App() {
           <p className="sub">
             Secondhand & Neuware · Konsignation in Gommiswald
           </p>
-          {!loading && items.length > 0 && (
-            <div className="stats">
-              <div className="stat">
-                <strong>{items.length}</strong>
-                Artikel verfügbar
-              </div>
-              <div className="stat">
-                <strong>{new Set(items.map(i => mainCategory(i.category)).filter(Boolean)).size}</strong>
-                Kategorien
-              </div>
-            </div>
-          )}
+          <nav className="hero-links ui" aria-label="Auf dieser Seite">
+            <a href="#stoebern" className="hero-link hero-link-main">
+              {items.length > 0 ? `${items.length} Artikel stöbern` : 'Artikel stöbern'}
+            </a>
+            <a href="#verkaufen" className="hero-link">Sachen verkaufen</a>
+            <a href="#besuchen" className="hero-link">Öffnungszeiten</a>
+          </nav>
         </div>
       </section>
 
-      <a href="https://loveyourneighbour.ch" target="_blank" rel="noopener noreferrer" className="lyn-band">
-        <div className="container lyn-inner">
-          <img src="/lyn-logo.svg" alt="Love Your Neighbour" className="lyn-logo" />
-          <div className="lyn-text">
-            <span className="lyn-lead">Die Kraft hinter Love Your Neighbour</span>
-            <span className="lyn-sub">Wir produzieren die Kleider des sozialen Modelabels hier in Gommiswald.</span>
-          </div>
-          <span className="lyn-cta ui">loveyourneighbour.ch →</span>
-        </div>
-      </a>
-
-      <main className="container">
+      <main className="container" id="stoebern">
         {/* Filter-Leiste — immer sichtbar */}
         <div className="filterbar ui">
           <input
             type="search"
-            placeholder="Suche nach Marke, Größe, Artikel..."
+            placeholder="Suche nach Marke, Grösse, Artikel..."
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="search-input"
@@ -207,11 +239,9 @@ export default function App() {
 
         {/* Wenn gefiltert/gesucht wird, automatisch alle Treffer zeigen */}
         {(() => {
-          const filtersActive = search.trim() !== '' || cat !== 'Alle' || priceIdx !== 0 || sort !== 'neueste'
-          const showFull = expanded || filtersActive
-          const shownItems = showFull ? filtered : items.slice(0, 4)
+          const shownItems = showFull ? filtered : preview
 
-          if (loading) {
+          if (loading || (!showFull && !photosReady)) {
             return (
               <div className="loading">
                 <div className="loading-spinner"></div>
@@ -226,7 +256,7 @@ export default function App() {
                 <p style={{ fontSize: 18, fontFamily: 'Cormorant Garamond, serif' }}>
                   Keine Artikel mit diesen Filtern gefunden.
                 </p>
-                <button className="btn btn-secondary" onClick={() => { setSearch(''); setCat('Alle'); setPriceIdx(0); setSort('neueste'); }} style={{ marginTop: 12 }}>
+                <button className="btn btn-secondary" onClick={resetFilters} style={{ marginTop: 12 }}>
                   Filter zurücksetzen
                 </button>
               </div>
@@ -236,17 +266,33 @@ export default function App() {
           return (
             <>
               {!showFull ? (
-                <div className="preview-head">
-                  <span className="section-eyebrow">✨ Neu im Schaufenster</span>
-                  <h2 className="section-title">Frisch eingetroffen</h2>
-                  <p className="section-sub">Ein kleiner Vorgeschmack — der ganze Laden wartet weiter unten.</p>
-                </div>
+                <>
+                  <div className="cat-groups ui">
+                    {CAT_GROUPS.map(g => (
+                      <section key={g.title} className={`cat-group cat-group-${g.tone}`}>
+                        <h2 className="cat-group-title">{g.title}</h2>
+                        <div className="cat-group-list">
+                          {g.cats.filter(c => catCounts[c]).map(c => (
+                            <button key={c} className="cat-link" onClick={() => openCat(c)}>
+                              {c} <span className="cat-link-count">{catCounts[c]}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                  <div className="preview-head">
+                    <h2 className="section-title">Frisch eingetroffen</h2>
+                  </div>
+                </>
               ) : (
-                <div style={{ marginBottom: 16, fontSize: 14, color: 'var(--text-soft)', fontFamily: 'Inter' }}>
-                  {filtered.length} {filtered.length === 1 ? 'Treffer' : 'Treffer'}
+                <div className="result-head ui">
+                  <strong>{cat !== 'Alle' ? cat : 'Alle Artikel'}</strong>
+                  <span>{filtered.length} Treffer</span>
+                  <button className="result-reset" onClick={resetFilters}>← Zurück zur Übersicht</button>
                 </div>
               )}
-              <div className="grid">
+              <div className={showFull ? 'grid' : 'grid grid-preview'}>
                 {shownItems.map(item => {
                   const inCart = cart.has(item.id)
                   const addToCart = (e) => {
@@ -290,9 +336,9 @@ export default function App() {
                   )
                 })}
               </div>
-              {!showFull && items.length > 4 && (
+              {!showFull && items.length > PREVIEW_COUNT && (
                 <div className="preview-cta">
-                  <button className="btn-show-all ui" onClick={() => setExpanded(true)}>
+                  <button className="btn-show-all ui" onClick={() => { setExpanded(true); scrollToShop() }}>
                     Alle {items.length} Artikel anzeigen →
                   </button>
                 </div>
@@ -303,9 +349,9 @@ export default function App() {
       </main>
 
       <HowItWorks />
-      <WantedNow />
+      <SellSection />
       <VisitUs />
-      <Terms />
+      <Partners />
       <Footer />
       <NewsletterPopup />
     </>
@@ -343,24 +389,69 @@ function HowItWorks() {
   )
 }
 
-function WantedNow() {
+// Alles rund ums Abgeben an einem Ort: Annahme, Gesuchtes, Bedingungen.
+function SellSection() {
   const items = ['Lego', 'Playmobil', 'Tiptoi-Bücher', 'Grosse Zewidecken', 'Sitzerhöhungen für Kinder', 'Regenkleider, besonders Regenhosen']
   const keineAnnahme = ['Stubenwagen', 'Damenhosen und Damenpullis', 'Babyartikel']
   return (
-    <section className="info-section">
+    <section className="info-section" id="verkaufen">
       <div className="container">
-        <div className="wanted-banner">
-          <div className="wanted-stars" aria-hidden="true">✦ ✦ ✦</div>
-          <h2 className="section-title wanted-title">Diese Schätze suchen wir gerade besonders</h2>
-          <ul className="wanted-list ui">
-            {items.map(x => <li key={x}>{x}</li>)}
-          </ul>
-          <p className="wanted-foot">Du hast etwas davon zuhause? Bring es gerne vorbei — wir freuen uns!</p>
-          {keineAnnahme.length > 0 && (
-            <p className="wanted-stop ui">
-              <strong>Zurzeit keine Annahme:</strong> {keineAnnahme.join(', ')}
-            </p>
-          )}
+        <div className="section-head">
+          <h2 className="section-title">Sachen verkaufen</h2>
+          <p className="section-sub">Bring uns, was zu klein wurde. Wir verkaufen es für dich.</p>
+        </div>
+        <div className="visit-grid">
+          <div className="visit-card">
+            <h3 className="visit-card-title">Das nehmen wir an</h3>
+            <ul className="rules-list ui">
+              <li>Saisonale, saubere Kleidung & Schuhe — ohne Flecken oder Löcher</li>
+              <li>Spielzeug, das vollzählig und funktionstüchtig ist (Spiele und Puzzles bitte vollständig)</li>
+              <li>Bücher in gutem Zustand</li>
+            </ul>
+            <p className="visit-note ui">Bitte voranmelden ab 5 Artikeln. An Samstagen und in den Schulferien nehmen wir leider keine neuen Sachen entgegen.</p>
+          </div>
+          <div className="visit-card">
+            <h3 className="visit-card-title">Das suchen wir gerade besonders</h3>
+            <ul className="wanted-list wanted-list-left ui">
+              {items.map(x => <li key={x}>{x}</li>)}
+            </ul>
+            {keineAnnahme.length > 0 && (
+              <p className="visit-note ui">
+                <strong>Zurzeit keine Annahme:</strong> {keineAnnahme.join(', ')}
+              </p>
+            )}
+            <a href="https://vendor-portal-2.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-topbar sell-portal ui">
+              Zum Lieferanten-Portal →
+            </a>
+          </div>
+        </div>
+        <Terms />
+      </div>
+    </section>
+  )
+}
+
+// Partner und eigene Marken, gleichwertig nebeneinander.
+function Partners() {
+  return (
+    <section className="info-section" id="partner">
+      <div className="container">
+        <div className="section-head">
+          <h2 className="section-title">Auch aus Gommiswald</h2>
+        </div>
+        <div className="visit-grid">
+          <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer" className="partner-card partner-trikko">
+            <img src="/trikko.svg" alt="Trikko" className="partner-logo" />
+            <span className="partner-lead">Teamshirts fürs Turnier?</span>
+            <span className="partner-sub ui">Bedruckte Shirts mit Name und Nummer für euer Team, jetzt online bestellen.</span>
+            <span className="partner-cta ui">Zu Trikko →</span>
+          </a>
+          <a href="https://loveyourneighbour.ch" target="_blank" rel="noopener noreferrer" className="partner-card partner-lyn">
+            <img src="/lyn-logo.svg" alt="Love Your Neighbour" className="partner-logo" />
+            <span className="partner-lead">Die Kraft hinter Love Your Neighbour</span>
+            <span className="partner-sub ui">Wir produzieren die Kleider des sozialen Modelabels hier in Gommiswald.</span>
+            <span className="partner-cta ui">loveyourneighbour.ch →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -370,9 +461,7 @@ function WantedNow() {
 function Terms() {
   const [open, setOpen] = useState(false)
   return (
-    <section className="info-section">
-      <div className="container">
-        <div className="terms-card">
+        <div className="terms-card terms-card-inline">
           <button className="terms-toggle ui" onClick={() => setOpen(o => !o)} aria-expanded={open}>
             <div>
               <div className="terms-eyebrow">✦ Für Lieferanten</div>
@@ -452,8 +541,6 @@ function Terms() {
             </div>
           )}
         </div>
-      </div>
-    </section>
   )
 }
 
@@ -464,10 +551,9 @@ function VisitUs() {
     { day: 'Samstag', time: '10.00 – 16.00' },
   ]
   return (
-    <section className="info-section info-section-soft">
+    <section className="info-section info-section-soft" id="besuchen">
       <div className="container">
         <div className="section-head">
-          <span className="section-eyebrow">✿ Komm vorbei</span>
           <h2 className="section-title">Besuche uns in Gommiswald</h2>
           <p className="section-sub">Wir freuen uns auf euch — Eltern, Grosseltern und natürlich die Kleinen.</p>
         </div>
@@ -484,20 +570,33 @@ function VisitUs() {
                 ))}
               </tbody>
             </table>
+            {currentClosures().map(c => (
+              <p className="hours-notice ui" key={c.title}>{c.title}</p>
+            ))}
             {noticeActive() && NOTICE.datum && (
               <p className="hours-notice ui">⏰ {NOTICE.datum}: nur {NOTICE.zeit} geöffnet.</p>
             )}
             <p className="visit-tip ui">💡 Tipp: Für eine entspannte Stöberzeit kommt am besten unter der Woche vorbei.</p>
           </div>
           <div className="visit-card">
-            <h3 className="visit-card-title">🎁 Sachen vorbeibringen</h3>
-            <p className="visit-intro">Damit alle Familien Freude daran haben, nehmen wir gerne an:</p>
-            <ul className="rules-list ui">
-              <li>Saisonale, saubere Kleidung & Schuhe — ohne Flecken oder Löcher</li>
-              <li>Spielzeug, das vollzählig und funktionstüchtig ist (Spiele und Puzzles bitte vollständig)</li>
-              <li>Bücher in gutem Zustand</li>
-            </ul>
-            <p className="visit-note ui">Bitte voranmelden ab 5 Artikeln. An Samstagen und in den Schulferien nehmen wir leider keine neuen Sachen entgegen.</p>
+            <h3 className="visit-card-title">📍 Adresse &amp; Kontakt</h3>
+            <p className="visit-intro">
+              Rüegg's Familienbörse<br />
+              Ernetschwilerstrasse 21<br />
+              8737 Gommiswald
+            </p>
+            <p className="visit-intro">
+              <a className="terms-link" href="tel:+41762009004">076 200 90 04</a><br />
+              <a className="terms-link" href="mailto:info@familienboerse.ch">info@familienboerse.ch</a>
+            </p>
+            <a
+              className="btn-topbar sell-portal ui"
+              href="https://www.google.com/maps/search/?api=1&query=Ernetschwilerstrasse+21%2C+8737+Gommiswald"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Route anzeigen →
+            </a>
           </div>
         </div>
       </div>
@@ -592,9 +691,16 @@ const CLOSURES = [
   },
 ]
 
-function ClosureBanner() {
+function currentClosures() {
   const today = todayISO()
-  const aktuell = CLOSURES.filter(c => today >= c.from && today <= c.until)
+  return CLOSURES
+    .filter(c => today >= c.from && today <= c.until)
+    .sort((a, b) => a.until.localeCompare(b.until))
+}
+
+// Bewusst kompakt: nur die Titel. Sie nennen Tag und Zeit bereits vollständig.
+function ClosureBanner() {
+  const aktuell = currentClosures()
   if (!aktuell.length) return null
   return (
     <div className="closure-banner" role="alert">
@@ -604,24 +710,23 @@ function ClosureBanner() {
           {aktuell.map(c => (
             <span className="closure-banner-copy" key={c.title}>
               <strong className="closure-banner-title">{c.title}</strong>
-              <span className="closure-banner-text">{c.text}</span>
             </span>
           ))}
-          <span className="closure-banner-note">Der Online-Shop hat wie immer rund um die Uhr für euch offen. 💛</span>
         </div>
       </div>
     </div>
   )
 }
 
-export function Topbar() {
+// Auf der Startseite (`home`) steht Trikko unten bei den Partnern statt im Streifen.
+export function Topbar({ home = false }) {
   const [showNewsletter, setShowNewsletter] = useState(false)
   const { count, setOpen } = useCart()
   return (
     <>
       <ClosureBanner />
       <OpeningNotice />
-      <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer" className="partyladen-strip">
+      {!home && <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer" className="partyladen-strip">
         <div className="container partyladen-inner">
           <span className="partyladen-emoji" aria-hidden="true">👕</span>
           <span className="partyladen-text">
@@ -631,7 +736,7 @@ export function Topbar() {
           <img src="/trikko.svg" alt="trikko.ch" className="partyladen-logo" />
           <span className="partyladen-cta ui">Zu Trikko →</span>
         </div>
-      </a>
+      </a>}
       <div className="topbar">
         <div className="container topbar-inner">
           <a href="/" className="topbar-logo">
