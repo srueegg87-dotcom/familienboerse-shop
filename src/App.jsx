@@ -446,7 +446,7 @@ function Terms() {
               </div>
 
               <div className="terms-foot">
-                Mit der Übergabe der Verkaufsartikel anerkennst du diese Bedingungen. Beim ersten Einliefern bekommst du sie als Einverständniserklärung zum Unterschreiben — auf Papier im Laden oder direkt digital im <a href="https://vendor-portal-ie8v.vercel.app" target="_blank" rel="noopener noreferrer" className="terms-link">Lieferantenportal</a>.<br />
+                Mit der Übergabe der Verkaufsartikel anerkennst du diese Bedingungen. Beim ersten Einliefern bekommst du sie als Einverständniserklärung zum Unterschreiben — auf Papier im Laden oder direkt digital im <a href="https://vendor-portal-2.vercel.app" target="_blank" rel="noopener noreferrer" className="terms-link">Lieferantenportal</a>.<br />
                 <span className="terms-foot-sub">Stand: 01.01.2027 · Gültig für Anlieferungen ab 1. Januar 2027, für frühere gelten die bisherigen Bedingungen · Rüegg's Familienbörse, Gommiswald</span>
               </div>
             </div>
@@ -657,7 +657,7 @@ export function Topbar() {
               {count > 0 && <span className="cart-badge">{count}</span>}
             </button>
             <a
-              href="https://vendor-portal-ie8v.vercel.app"
+              href="https://vendor-portal-2.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-topbar btn-topbar-vendor"
@@ -710,7 +710,7 @@ export function Footer() {
             <h4>Für Lieferanten</h4>
             <p style={{ margin: 0 }}>
               <a
-                href="https://vendor-portal-ie8v.vercel.app"
+                href="https://vendor-portal-2.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'var(--accent)', textDecoration: 'underline' }}
