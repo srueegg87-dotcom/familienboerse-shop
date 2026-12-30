@@ -564,7 +564,13 @@ const CLOSURES = [
     until: '2026-12-31',
     icon: '🎄',
     title: 'Silvester, 31. Dezember: bis 11.30 Uhr geöffnet',
-    text: 'An Silvester ist der Laden in Gommiswald bis 11.30 Uhr offen. Sonst haben wir wie gewohnt geöffnet.',
+    text: 'An Silvester ist der Laden in Gommiswald bis 11.30 Uhr offen.',
+  },
+  {
+    from: '2026-12-30',
+    until: '2027-01-02',
+    title: 'Samstag, 2. Januar: ganztags geschlossen',
+    text: 'Am 2. Januar 2027 bleibt der Laden in Gommiswald den ganzen Tag zu.',
   },
   {
     from: '2026-12-14',
