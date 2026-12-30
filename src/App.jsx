@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, NavLink } from 'react-router-dom'
 import { supabase, SUPABASE_BASE_URL } from './supabaseClient'
 import NewsletterModal from './NewsletterModal'
 import NewsletterPopup from './NewsletterPopup'
@@ -193,24 +193,14 @@ export default function App() {
 
   return (
     <>
-      <Topbar home />
+      <Topbar />
 
-      <section className="hero">
-        <div className="hero-decoration hero-decoration-left" aria-hidden="true">✦</div>
-        <div className="hero-decoration hero-decoration-right" aria-hidden="true">✦</div>
+      <section className="page-head">
         <div className="container">
-          <div className="hero-tagline ui">♡ Mit Liebe seit 2025</div>
-          <h1>Familien-Schätze für <em>Familien</em></h1>
-          <p className="sub">
-            Secondhand & Neuware · Konsignation in Gommiswald
+          <h1>Secondhand-Shop</h1>
+          <p className="sub ui">
+            {items.length > 0 ? `${items.length} Artikel für Kinder und Familien` : 'Artikel für Kinder und Familien'} · <a href="#verkaufen" className="terms-link">Sachen verkaufen</a>
           </p>
-          <nav className="hero-links ui" aria-label="Auf dieser Seite">
-            <a href="#stoebern" className="hero-link hero-link-main">
-              {items.length > 0 ? `${items.length} Artikel stöbern` : 'Artikel stöbern'}
-            </a>
-            <a href="#verkaufen" className="hero-link">Sachen verkaufen</a>
-            <a href="#besuchen" className="hero-link">Öffnungszeiten</a>
-          </nav>
         </div>
       </section>
 
@@ -351,7 +341,6 @@ export default function App() {
       <HowItWorks />
       <SellSection />
       <VisitUs />
-      <Partners />
       <Footer />
       <NewsletterPopup />
     </>
@@ -426,33 +415,6 @@ function SellSection() {
           </div>
         </div>
         <Terms />
-      </div>
-    </section>
-  )
-}
-
-// Partner und eigene Marken, gleichwertig nebeneinander.
-function Partners() {
-  return (
-    <section className="info-section" id="partner">
-      <div className="container">
-        <div className="section-head">
-          <h2 className="section-title">Auch aus Gommiswald</h2>
-        </div>
-        <div className="visit-grid">
-          <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer" className="partner-card partner-trikko">
-            <img src="/trikko.svg" alt="Trikko" className="partner-logo" />
-            <span className="partner-lead">Teamshirts fürs Turnier?</span>
-            <span className="partner-sub ui">Bedruckte Shirts mit Name und Nummer für euer Team, jetzt online bestellen.</span>
-            <span className="partner-cta ui">Zu Trikko →</span>
-          </a>
-          <a href="https://loveyourneighbour.ch" target="_blank" rel="noopener noreferrer" className="partner-card partner-lyn">
-            <img src="/lyn-logo.svg" alt="Love Your Neighbour" className="partner-logo" />
-            <span className="partner-lead">Die Kraft hinter Love Your Neighbour</span>
-            <span className="partner-sub ui">Wir produzieren die Kleider des sozialen Modelabels hier in Gommiswald.</span>
-            <span className="partner-cta ui">loveyourneighbour.ch →</span>
-          </a>
-        </div>
       </div>
     </section>
   )
@@ -544,7 +506,7 @@ function Terms() {
   )
 }
 
-function VisitUs() {
+export function VisitUs() {
   const hours = [
     { day: 'Montag', time: 'Geschlossen', closed: true },
     { day: 'Dienstag – Freitag', time: '09.00 – 11.30 · 14.00 – 18.00' },
@@ -718,7 +680,8 @@ function ClosureBanner() {
   )
 }
 
-// Auf der Startseite (`home`) steht Trikko unten bei den Partnern statt im Streifen.
+// Die vier Geschäftsbereiche. Auf der Startseite stehen sie als grosse Kacheln,
+// deshalb blendet `home` die schmale Leiste dort aus.
 export function Topbar({ home = false }) {
   const [showNewsletter, setShowNewsletter] = useState(false)
   const { count, setOpen } = useCart()
@@ -726,17 +689,14 @@ export function Topbar({ home = false }) {
     <>
       <ClosureBanner />
       <OpeningNotice />
-      {!home && <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer" className="partyladen-strip">
-        <div className="container partyladen-inner">
-          <span className="partyladen-emoji" aria-hidden="true">👕</span>
-          <span className="partyladen-text">
-            <span className="partyladen-lead">Teamshirts fürs Turnier?</span>
-            <span className="partyladen-sub">Bedruckte Shirts mit Name und Nummer für euer Team, jetzt online bestellen bei</span>
-          </span>
-          <img src="/trikko.svg" alt="trikko.ch" className="partyladen-logo" />
-          <span className="partyladen-cta ui">Zu Trikko →</span>
-        </div>
-      </a>}
+      {!home && (
+        <nav className="area-nav ui" aria-label="Unsere Angebote">
+          <NavLink to="/secondhand">Secondhand</NavLink>
+          <NavLink to="/partyartikel">Partyartikel</NavLink>
+          <a href="https://trikko.ch" target="_blank" rel="noopener noreferrer">Trikko</a>
+          <NavLink to="/textildruck">Textildruck</NavLink>
+        </nav>
+      )}
       <div className="topbar">
         <div className="container topbar-inner">
           <a href="/" className="topbar-logo">

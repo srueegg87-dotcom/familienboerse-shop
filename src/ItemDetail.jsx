@@ -68,7 +68,7 @@ export default function ItemDetail() {
             <p style={{ fontSize: 18, fontFamily: 'Cormorant Garamond, serif' }}>
               Dieser Artikel ist nicht mehr verfügbar.
             </p>
-            <button className="btn btn-primary" onClick={() => navigate('/')} style={{ marginTop: 16 }}>
+            <button className="btn btn-primary" onClick={() => navigate('/secondhand')} style={{ marginTop: 16 }}>
               ← Zum Schaufenster
             </button>
           </div>
@@ -91,7 +91,7 @@ export default function ItemDetail() {
     <>
       <Topbar />
       <main className="container">
-        <button className="btn-back ui" onClick={() => navigate('/')}>← Zurück zum Schaufenster</button>
+        <button className="btn-back ui" onClick={() => navigate('/secondhand')}>← Zurück zum Schaufenster</button>
         
         <div className="detail">
           {/* Bilder */}

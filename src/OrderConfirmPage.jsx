@@ -78,7 +78,7 @@ export default function OrderConfirmPage() {
             <p className="confirm-contact">Fragen? <a href="mailto:info@familienboerse.ch">info@familienboerse.ch</a> · 076 200 90 04</p>
           </div>
 
-          <Link to="/" className="btn-primary">Weiter stöbern</Link>
+          <Link to="/secondhand" className="btn-primary">Weiter stöbern</Link>
         </div>
       </main>
       <Footer />

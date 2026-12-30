@@ -34,7 +34,7 @@ export default function CheckoutPage() {
   const [payProcessing, setPayProcessing] = useState(false)
 
   // Wenn Warenkorb leer → zurück zur Startseite (außer während laufender Online-Zahlung)
-  useEffect(() => { if (items.length === 0 && !sumupCheckoutId) navigate('/') }, [items.length, navigate, sumupCheckoutId])
+  useEffect(() => { if (items.length === 0 && !sumupCheckoutId) navigate('/secondhand') }, [items.length, navigate, sumupCheckoutId])
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
 
@@ -374,7 +374,7 @@ export default function CheckoutPage() {
         )}
 
         <div className="checkout-head">
-          <Link to="/" className="link-back">← Zurück zum Shop</Link>
+          <Link to="/secondhand" className="link-back">← Zurück zum Shop</Link>
           <h1>Bestellung abschliessen</h1>
         </div>
 
