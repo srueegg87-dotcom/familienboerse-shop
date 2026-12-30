@@ -569,8 +569,8 @@ const CLOSURES = [
   {
     from: '2026-12-30',
     until: '2027-01-02',
-    title: 'Samstag, 2. Januar: ganztags geschlossen',
-    text: 'Am 2. Januar 2027 bleibt der Laden in Gommiswald den ganzen Tag zu.',
+    title: 'Freitag, 1. und Samstag, 2. Januar: geschlossen',
+    text: 'Am 1. und 2. Januar 2027 bleibt der Laden in Gommiswald den ganzen Tag zu.',
   },
   {
     from: '2026-12-14',
